@@ -1,0 +1,202 @@
+# ─────────────────────────────────────────────
+#  AbyssSMP – superweapons, altars and trials
+# ─────────────────────────────────────────────
+
+# Only one of each superweapon can exist on the server.
+# A weapon is "claimed" when someone finishes its trial (or an admin gives it).
+# Free one up again with /abyss release <weapon>.
+unique-weapons: true
+
+# Dropped superweapons can't burn, blow up or despawn.
+protect-dropped-weapons: true
+
+# Custom textures from the AbyssSMP resource pack. Players need the pack loaded
+# (set resource-pack in server.properties), or these items show a missing texture.
+# Set custom-textures to false to go back to plain Minecraft textures.
+custom-textures: true
+# weapon id -> item model in the pack. Leave a weapon empty ("") to keep its normal texture.
+item-models:
+  reapers_scythe: ""
+  envy: "abyss:envy"
+  redline: "abyss:redline"
+  redline_ascended: "abyss:redline_upgraded"
+  wings_of_daedalus: "abyss:wings_of_daedalus"
+  puzzle: "abyss:puzzle"
+  mazeheart: "abyss:mazeheart"
+  scarlet_vow: "abyss:scarlet_vow"
+  aurora: "abyss:aurora"
+  tempest: ""
+  quakitus_table: ""
+  blazing_soul: "abyss:blazing_soul"
+
+# Player Soul recipe (enchanted golden apple surrounded by 8 echo shards)
+player-soul-recipe: true
+# Killing a player while holding the Reaper's Scythe also drops a Player Soul
+reaper-kills-drop-souls: true
+
+# Abyssal Altar recipe: crying obsidian corners, echo shards on sides, lodestone middle
+altar-recipe: true
+
+# Players further than this from the altar are no longer part of the trial
+trial-radius: 40
+# Give the offering back if the trial is failed
+refund-on-fail: false
+
+# ── Weapon tuning ────────────────────────────
+weapons:
+  reapers_scythe:
+    hits-to-chain: 15
+    chain-seconds: 3
+    soul-link-cooldown: 60
+    soul-link-seconds: 15
+    soul-link-share: 0.5
+  envy:
+    hits-to-chain: 15
+    chain-seconds: 5
+    kills-per-uppercut: 5
+    uppercut-damage: 8
+    souls-needed: 8
+  redline:
+    charge-seconds: 3
+    beam-damage: 200          # high enough to one-shot most players
+    beam-range: 60
+    base-cooldown: 10         # cooldown = base x uses in the heat window
+    heat-window-seconds: 60
+    max-cooldown: 120
+  redline_ascended:
+    charge-seconds: 1.5
+    beam-damage: 300
+    beam-range: 90
+    explosion-damage: 12
+    base-cooldown: 6
+    heat-window-seconds: 60
+    max-cooldown: 60
+  wings_of_daedalus:
+    speed-level: 3            # while in the hotbar or worn
+    dash-cooldown: 2
+    dash-power: 2.0
+    launch-cooldown: 20
+  puzzle:
+    cooldown: 60
+    throw-speed: 1.8
+  mazeheart:
+    hits-for-crumble: 3
+    streak-gap-seconds: 4     # max time between hits to keep the streak
+    crumble-seconds: 10
+    glow-radius: 30
+    low-health-percent: 40
+    slam-stun-seconds: 1.5
+  scarlet_vow:
+    hearts: 50
+    max-kill-hearts: 20       # +1 heart per player kill, up to this many
+    speed-bonus: 0.3          # +30% speed
+    damage-bonus: 0.3         # +30% damage
+  aurora:
+    blink-cooldown: 6
+    blink-range: 8
+    clone-cooldown: 45
+    clone-count: 8
+    clone-seconds: 12
+  tempest:
+    power-level: 10
+    min-arrow-damage: 20
+  quakitus_table:
+    max-level: 10
+    cooldown: 10
+
+# ── Redline upgrade (Blazing Souls) ──────────
+# Throw used gear into sacred fires (soul fire / lit soul campfire) for Blazing Souls.
+# Each fire gives one soul and then goes out. Craft 4 souls + beacon + Pigstep +
+# Redline + 2 enchanted golden apples in a crafting table placed on an Abyssal Altar.
+redline-upgrade:
+  gear-per-soul: 3
+  require-nether: true
+  require-diamond-or-better: true
+  require-used: true          # gear must have some durability used
+
+# ── Trials ───────────────────────────────────
+# offering: items taken from the leader when the trial starts (MATERIAL:amount)
+# stage types:
+#   WAVES   – mob, waves, per-wave, health-multiplier
+#   BOSS    – mob, health, damage, special (chains | blink | summon | lightning | leap | clones)
+#   COLLECT – material, amount  (right-click the altar while holding it to hand it in)
+#   MAZE    – size (cells per side), escape the labyrinth by standing on the gold block
+# every stage can have: time (seconds)
+trials:
+  reapers_scythe:
+    required-players: 1
+    offering: ["WITHER_SKELETON_SKULL:3", "ECHO_SHARD:16", "NETHERITE_INGOT:1"]
+    stages:
+      - {type: WAVES, name: "The Restless Dead", mob: WITHER_SKELETON, waves: 3, per-wave: 5, health-multiplier: 1.5, time: 300}
+      - {type: COLLECT, name: "Offer Bones to the Pit", material: BONE_BLOCK, amount: 32, time: 600}
+      - {type: BOSS, name: "<dark_purple><bold>The Reaper", mob: WITHER_SKELETON, health: 300, damage: 14, special: chains, time: 300}
+
+  redline:
+    required-players: 1
+    # Like the wiki: used player gear thrown into four sacred fires.
+    offering: ["NETHERITE_INGOT:2", "BLAZE_ROD:16", "MAGMA_BLOCK:16"]
+    stages:
+      - {type: COLLECT, name: "The First Sacred Fire", material: DIAMOND_SWORD, amount: 2, time: 900}
+      - {type: COLLECT, name: "The Second Sacred Fire", material: DIAMOND_CHESTPLATE, amount: 2, time: 900}
+      - {type: COLLECT, name: "The Third Sacred Fire", material: DIAMOND_HELMET, amount: 2, time: 900}
+      - {type: COLLECT, name: "The Fourth Sacred Fire", material: DIAMOND_AXE, amount: 2, time: 900}
+      - {type: BOSS, name: "<red><bold>The Redline Warden", mob: PIGLIN_BRUTE, health: 350, damage: 16, special: leap, time: 300}
+
+  wings_of_daedalus:
+    required-players: 1
+    offering: ["ELYTRA:1", "PHANTOM_MEMBRANE:32", "FEATHER:64"]
+    stages:
+      - {type: WAVES, name: "Night Terrors", mob: PHANTOM, waves: 3, per-wave: 6, health-multiplier: 1.5, time: 300}
+      - {type: COLLECT, name: "Wax and Feathers", material: HONEYCOMB, amount: 32, time: 600}
+      - {type: BOSS, name: "<white><bold>Icarus", mob: PHANTOM, health: 250, damage: 12, special: summon, time: 300}
+
+  puzzle:
+    required-players: 1
+    offering: ["AMETHYST_BLOCK:16", "LAPIS_BLOCK:16", "EMERALD_BLOCK:8"]
+    stages:
+      - {type: COLLECT, name: "Piece One", material: RED_CONCRETE, amount: 64, time: 600}
+      - {type: COLLECT, name: "Piece Two", material: BLUE_CONCRETE, amount: 64, time: 600}
+      - {type: COLLECT, name: "Piece Three", material: YELLOW_CONCRETE, amount: 64, time: 600}
+      - {type: BOSS, name: "<aqua><bold>The Riddler", mob: EVOKER, health: 250, damage: 10, special: blink, time: 300}
+
+  mazeheart:
+    required-players: 1
+    offering: ["MACE:1", "HEART_OF_THE_SEA:1", "DEEPSLATE_TILES:64"]
+    stages:
+      - {type: MAZE, name: "The Deadliest Labyrinth", size: 10, time: 300}
+      - {type: WAVES, name: "Minotaur's Herd", mob: RAVAGER, waves: 2, per-wave: 2, health-multiplier: 1.2, time: 300}
+      - {type: BOSS, name: "<dark_green><bold>The Minotaur", mob: RAVAGER, health: 400, damage: 18, special: leap, time: 300}
+
+  scarlet_vow:
+    required-players: 1
+    offering: ["NETHERITE_HELMET:1", "TOTEM_OF_UNDYING:2", "REDSTONE_BLOCK:32"]
+    stages:
+      - {type: WAVES, name: "The King's Guard", mob: VINDICATOR, waves: 4, per-wave: 5, health-multiplier: 1.5, time: 400}
+      - {type: COLLECT, name: "Tribute", material: GOLD_BLOCK, amount: 32, time: 600}
+      - {type: BOSS, name: "<dark_red><bold>The Crowned Tyrant", mob: WITHER_SKELETON, health: 450, damage: 18, special: lightning, time: 400}
+
+  aurora:
+    required-players: 1
+    offering: ["AMETHYST_SHARD:64", "DIAMOND_BLOCK:4", "ENDER_EYE:8"]
+    stages:
+      - {type: WAVES, name: "Mirrored Shadows", mob: ENDERMAN, waves: 3, per-wave: 4, health-multiplier: 1.3, time: 300}
+      - {type: COLLECT, name: "Light of the Aurora", material: GLOWSTONE, amount: 64, time: 600}
+      - {type: BOSS, name: "<light_purple><bold>Echo of Hazeli", mob: ILLUSIONER, health: 300, damage: 12, special: clones, time: 300}
+
+  tempest:
+    # Like the wiki: 3 trials with a second player. Rewards a charged Blaze Rod
+    # and String (Power X + Unbreaking X) – drop both on an Abyssal Altar to forge Tempest.
+    required-players: 2
+    offering: ["BOW:1", "BLAZE_ROD:8", "STRING:32"]
+    stages:
+      - {type: WAVES, name: "Trial of Arrows", mob: SKELETON, waves: 3, per-wave: 6, health-multiplier: 1.5, time: 300}
+      - {type: WAVES, name: "Trial of Storms", mob: BREEZE, waves: 2, per-wave: 4, health-multiplier: 1.5, time: 300}
+      - {type: BOSS, name: "<yellow><bold>Trial of Thunder", mob: STRAY, health: 350, damage: 14, special: lightning, time: 300}
+
+  quakitus_table:
+    required-players: 1
+    offering: ["ENCHANTING_TABLE:1", "BOOKSHELF:32", "LAPIS_BLOCK:16"]
+    stages:
+      - {type: COLLECT, name: "Restock the Library", material: BOOK, amount: 64, time: 600}
+      - {type: WAVES, name: "Rogue Spellcasters", mob: WITCH, waves: 3, per-wave: 4, health-multiplier: 1.5, time: 300}
+      - {type: BOSS, name: "<blue><bold>The Archmage", mob: EVOKER, health: 300, damage: 10, special: blink, time: 300}

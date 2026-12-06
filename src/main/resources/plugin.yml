@@ -1,0 +1,22 @@
+name: AbyssSMP
+version: '1.0.0'
+main: com.abysssmp.AbyssSMP
+api-version: '1.21'
+description: Abyss SMP superweapons, trials and altars for survival.
+author: AbyssSMP
+
+commands:
+  abyss:
+    description: Abyss SMP admin and info command.
+    usage: /abyss <give|list|trials|release|stop|reload>
+  qenchant:
+    description: Use Quakitus's Enchantment Table (hold it in your offhand).
+    usage: /qenchant <enchantment> <level>
+
+permissions:
+  abysssmp.admin:
+    description: Give weapons, stop trials, release claimed weapons, reload.
+    default: op
+  abysssmp.qenchant:
+    description: Use /qenchant while holding Quakitus's Enchantment Table.
+    default: true
